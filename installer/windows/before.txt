@@ -1,0 +1,11 @@
+VoxAP 1.0.0 — vocal autopilot
+Humble Bexar Audio
+
+VoxAP rides your vocal's level the way an engineer rides a fader, turning quiet words up and loud words down so the vocal sits where you want it.
+
+This installer puts:
+  - the VST3 plug-in in C:\Program Files\Common Files\VST3\VoxAP.vst3
+  - the standalone app and the user guide in C:\Program Files\Humble Bexar Audio\VoxAP
+  - shortcuts in the Start menu under Humble Bexar Audio
+
+Requires Windows 10 or 11 (64-bit). Please quit your DAW before continuing.

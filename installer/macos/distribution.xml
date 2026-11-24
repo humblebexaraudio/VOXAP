@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>VoxAP @VERSION@</title>
+    <organization>com.humblebexar</organization>
+    <domains enable_localSystem="true"/>
+    <options customize="allow" require-scripts="false" rootVolumeOnly="true" hostArchitectures="x86_64,arm64"/>
+
+    <welcome    file="welcome.html"    mime-type="text/html"/>
+    <readme     file="readme.html"     mime-type="text/html"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+
+    <!-- macOS 10.13 High Sierra or later -->
+    <volume-check>
+        <allowed-os-versions>
+            <os-version min="10.13"/>
+        </allowed-os-versions>
+    </volume-check>
+
+    <choices-outline>
+        <line choice="au"/>
+        <line choice="vst3"/>
+        <line choice="guide"/>
+    </choices-outline>
+
+    <choice id="au" title="Audio Unit (AU)"
+            description="For Logic Pro, GarageBand, MainStage, Digital Performer and other AU hosts. Installs to /Library/Audio/Plug-Ins/Components.">
+        <pkg-ref id="com.humblebexar.voxap.au"/>
+    </choice>
+    <choice id="vst3" title="VST3"
+            description="For Ableton Live, Cubase, Studio One, Reaper, FL Studio, Bitwig and other VST3 hosts. Installs to /Library/Audio/Plug-Ins/VST3.">
+        <pkg-ref id="com.humblebexar.voxap.vst3"/>
+    </choice>
+    <choice id="guide" title="User guide (PDF)"
+            description="VoxAP User Guide.pdf, in /Applications/Humble Bexar Audio.">
+        <pkg-ref id="com.humblebexar.voxap.guide"/>
+    </choice>
+
+    <pkg-ref id="com.humblebexar.voxap.au"    version="@VERSION@" onConclusion="none">au.pkg</pkg-ref>
+    <pkg-ref id="com.humblebexar.voxap.vst3"  version="@VERSION@" onConclusion="none">vst3.pkg</pkg-ref>
+    <pkg-ref id="com.humblebexar.voxap.guide" version="@VERSION@" onConclusion="none">guide.pkg</pkg-ref>
+</installer-gui-script>

@@ -1,0 +1,10 @@
+VoxAP is installed.
+
+1. Start your DAW (or rescan VST3 plug-ins). VoxAP is listed under Humble Bexar Audio.
+2. Add it to a vocal track, before any compressor.
+3. Set TARGET to where the vocal should sit, keep RANGE at about +/-6 to +/-9 dB, and lower VOCAL SENS if breaths or bleed get pushed up.
+
+Click "? INSTRUCTIONS" on the faceplate for a reminder, and pick a faceplate FINISH at its bottom left.
+
+The full user guide is in the Start menu: Humble Bexar Audio > VoxAP > VoxAP User Guide.
+To uninstall: Settings > Apps > VoxAP > Uninstall.
