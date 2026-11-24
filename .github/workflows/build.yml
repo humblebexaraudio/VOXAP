@@ -42,7 +42,7 @@ jobs:
 
   macos:
     needs: [tests, guide]
-    runs-on: macos-14
+    runs-on: macos-latest
     env:
       HAS_CERTS: ${{ secrets.MACOS_CERTS_P12 != '' }}
     steps:
@@ -51,6 +51,12 @@ jobs:
         with:
           name: VoxAP-User-Guide
           path: docs
+      - name: Pick Xcode
+        # Xcode 16 can still build for macOS 10.13; use it when the runner has one.
+        run: |
+          X=$(ls -d /Applications/Xcode_16*.app 2>/dev/null | sort -V | tail -1 || true)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
+          xcodebuild -version
       - name: Build AU + VST3 (universal, macOS 10.13+)
         run: |
           cmake -B build -G Xcode -DVOXAP_FORMATS="AU;VST3"
@@ -115,7 +121,7 @@ jobs:
 
   ios:
     needs: tests
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Build AUv3 + app (unsigned compile check)
