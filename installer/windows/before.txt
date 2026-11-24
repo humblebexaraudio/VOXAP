@@ -1,4 +1,4 @@
-VoxAP 1.0.0 — vocal autopilot
+VoxAP 1.1.0 — vocal autopilot
 Humble Bexar Audio
 
 VoxAP rides your vocal's level the way an engineer rides a fader, turning quiet words up and loud words down so the vocal sits where you want it.

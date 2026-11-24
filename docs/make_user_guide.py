@@ -17,8 +17,11 @@ from reportlab.platypus import (Image, KeepTogether, ListFlowable, ListItem, Pag
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG = os.path.join(HERE, "images")
+
+# Humble Bexar bear head icon, centred at the top of the cover page (Humble-Bexar-Logo-Options.md)
+BEAR_ICON = os.path.join(os.path.dirname(HERE), "Resources", "logo", "humble-bexar-bear-head-icon.png")
 OUT = os.path.join(HERE, "VoxAP User Guide.pdf")
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 INK = colors.HexColor("#1f2329")
 MUTED = colors.HexColor("#5f6670")
@@ -103,21 +106,23 @@ def on_page(canvas, doc):
 def on_first_page(canvas, doc):
     canvas.saveState()
     canvas.setFillColor(colors.HexColor("#22262c"))
-    canvas.rect(0, letter[1] - 2.3 * inch, letter[0], 2.3 * inch, stroke=0, fill=1)
+    canvas.rect(0, letter[1] - 3.2 * inch, letter[0], 3.2 * inch, stroke=0, fill=1)
+    icon = 1.0 * inch
+    canvas.drawImage(BEAR_ICON, (letter[0] - icon) / 2, letter[1] - 0.3 * inch - icon, icon, icon, mask="auto")
     canvas.setFillColor(colors.white)
     canvas.setFont("Helvetica-Bold", 34)
-    canvas.drawString(0.8 * inch, letter[1] - 1.15 * inch, "VoxAP")
+    canvas.drawString(0.8 * inch, letter[1] - 2.05 * inch, "VoxAP")
     canvas.setFont("Helvetica", 14)
-    canvas.drawString(0.8 * inch, letter[1] - 1.5 * inch, "Vocal autopilot  ·  User guide")
+    canvas.drawString(0.8 * inch, letter[1] - 2.4 * inch, "Vocal autopilot  ·  User guide")
     canvas.setFillColor(colors.HexColor("#ffc46b"))
     canvas.setFont("Helvetica-Bold", 10)
-    canvas.drawString(0.8 * inch, letter[1] - 1.85 * inch, f"HUMBLE BEXAR AUDIO   ·   VERSION {VERSION}")
+    canvas.drawString(0.8 * inch, letter[1] - 2.75 * inch, f"HUMBLE BEXAR AUDIO   ·   VERSION {VERSION}")
     canvas.restoreState()
     on_page(canvas, doc)
 
 
 W = letter[0] - 1.6 * inch
-story = [Spacer(1, 1.75 * inch)]
+story = [Spacer(1, 2.65 * inch)]
 
 # ---------------------------------------------------------------- intro
 story += [
@@ -276,7 +281,7 @@ story += [
     ], [1.1 * inch, W - 2.9 * inch, 1.8 * inch]),
     P("macOS", h2),
     steps([
-        "Double-click <b>VoxAP-1.0.0-macOS.pkg</b>. If macOS says it can't be opened, Control-click it, choose "
+        "Double-click <b>VoxAP-1.1.0-macOS.pkg</b>. If macOS says it can't be opened, Control-click it, choose "
         "<b>Open</b>, then <b>Open</b> again (or go to <b>System Settings › Privacy &amp; Security</b> and click "
         "<b>Open Anyway</b>).",
         "Follow the installer. <b>Customize</b> lets you choose the AU, the VST3 and the user guide.",
@@ -287,7 +292,7 @@ story += [
       "<font face='Courier'>/Applications/Humble Bexar Audio/</font> (this guide).", small),
     P("Windows", h2),
     steps([
-        "Run <b>VoxAP-1.0.0-Windows-Setup.exe</b>. If Windows SmartScreen appears, click <b>More info › Run "
+        "Run <b>VoxAP-1.1.0-Windows-Setup.exe</b>. If Windows SmartScreen appears, click <b>More info › Run "
         "anyway</b>.",
         "Follow the installer, then restart your DAW (or rescan plug-ins).",
     ]),

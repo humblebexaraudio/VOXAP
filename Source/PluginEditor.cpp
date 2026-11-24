@@ -1,4 +1,5 @@
 #include "PluginEditor.h"
+#include "BexarLogo.h"
 
 #include <vector>
 
@@ -958,8 +959,18 @@ void VoxAPEditor::Content::paint (Graphics& g)
     // lettering
     vp::engrave (g, "VOXAP", { 26.0f, 14.0f, 160.0f, 36.0f }, Justification::centredLeft,
                  FontOptions (27.0f, Font::bold), fin);
-    vp::engrave (g, String (CharPointer_UTF8 ("VOCAL AUTOPILOT  \xc2\xb7  HUMBLE BEXAR AUDIO")),
-                 { 136.0f, 14.0f, 320.0f, 36.0f }, Justification::centredLeft, FontOptions (12.0f, Font::bold), fin);
+    {
+        // VOCAL AUTOPILOT  ·  [bear] HUMBLE BEXAR AUDIO: cream-outline bear on Gunmetal Blue and Polished Enamel Black
+        const String prefix (CharPointer_UTF8 ("VOCAL AUTOPILOT  \xc2\xb7  "));
+        const Font labelFont (FontOptions (12.0f, Font::bold));
+        const Rectangle<float> labelArea { 136.0f, 14.0f, 340.0f, 36.0f };
+        vp::engrave (g, prefix, labelArea, Justification::centredLeft, FontOptions (12.0f, Font::bold), fin);
+        const bool darkFinish = String (fin.name) == "Gunmetal Blue" || String (fin.name) == "Polished Enamel Black";
+        const auto brandArea = labelArea.withTrimmedLeft (GlyphArrangement::getStringWidth (labelFont, prefix));
+        const auto textArea = bexar::drawBearBeforeLabel (g, "HUMBLE BEXAR AUDIO", labelFont, brandArea,
+                                                          Justification::centredLeft, darkFinish);
+        vp::engrave (g, "HUMBLE BEXAR AUDIO", textArea, Justification::centredLeft, FontOptions (12.0f, Font::bold), fin);
+    }
 
     // windows for the graph and the fader
     vp::drawRecess (g, history.getBounds().toFloat(), 8.0f, fin);

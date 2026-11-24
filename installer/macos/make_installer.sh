@@ -11,7 +11,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
-VERSION="${VERSION:-1.0.0}"
+VERSION="${VERSION:-1.1.0}"
 ART="${ART:-build/VoxAP_artefacts/Release}"
 GUIDE="docs/VoxAP User Guide.pdf"
 WORK="build/installer"

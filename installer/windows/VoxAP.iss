@@ -1,9 +1,9 @@
 ; Inno Setup 6 script for VoxAP (Windows, 64-bit).
 ; After a Release build:   iscc installer\windows\VoxAP.iss
-; Output:                   dist\VoxAP-1.0.0-Windows-Setup.exe
+; Output:                   dist\VoxAP-1.1.0-Windows-Setup.exe
 
 #define AppName      "VoxAP"
-#define AppVersion   "1.0.0"
+#define AppVersion   "1.1.0"
 #define AppPublisher "Humble Bexar Audio"
 #define Artefacts    "..\..\build\VoxAP_artefacts\Release"
 
